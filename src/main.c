@@ -46,6 +46,7 @@
  #include "CMP/transfer_control.h"
  #include "CMP/pfs_diagnostics.h"
  #include "CMP/instance_control.h"
+ #include "CMP/launcher.h"
 #ifndef GARLIC_VERSION
 #define GARLIC_VERSION "unversioned"
 #endif
@@ -10137,6 +10138,7 @@ static int cloud_upload_zip_file(const cloud_config_t *cfg, const char *remote_d
      else
          printf("[GarlicMgr] sceNetInit failed; cloud FTP uploads may not work\n");
      notify("Garlic SaveMgr: port %d", PORT);
+     garlic_launcher_install_async();
      start_auto_watcher();
 
      printf("Listening on port %d\n", PORT);

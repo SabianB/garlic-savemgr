@@ -8,6 +8,12 @@ PS5 save decrypt/encrypt/browse with embedded web UI.
 2. Open `http://<ps5-ip>:8082` in your browser on your PC
 3. Drag and drop files into the browse tab to add/replace files
 
+### Using it on the PS5 itself
+
+On startup the payload installs a **Garlic SaveMgr** web shortcut on the PS5 home screen (title ID `GRLC08082`, Media category). Opening it loads `http://127.0.0.1:8082/` in the console's own browser, so you can manage saves and change Settings without a phone or PC. The shortcut only works while the payload is running; load the payload first, then open the shortcut.
+
+The shortcut is installed once. Existing `/user/app/GRLC08082/sce_sys/param.json` and `icon0.png` files are never overwritten, so a custom name or icon survives restarts. To remove it, delete the app from the home screen like any other app.
+
 ## Local UI tests
 
 The Playwright suite mocks the native API and checks ZIP encryption, SFO geometry recovery, and import success/error reporting. Run it locally with Node.js 18 or newer:
