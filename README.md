@@ -14,6 +14,8 @@ On startup the payload installs a **Garlic SaveMgr** web shortcut on the PS5 hom
 
 The shortcut is installed once. Existing `/user/app/GRLC08082/sce_sys/param.json` and `icon0.png` files are never overwritten, so a custom name or icon survives restarts. To remove it, delete the app from the home screen like any other app.
 
+If the shortcut does not appear, a notification shows the failing step. `GET /api/launcher` returns the last result and `GET /api/launcher?install=1` registers the shortcut again and reports the outcome (the same lines are in `/api/log`).
+
 ## Local UI tests
 
 The Playwright suite mocks the native API and checks ZIP encryption, SFO geometry recovery, and import success/error reporting. Run it locally with Node.js 18 or newer:

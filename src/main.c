@@ -6414,6 +6414,24 @@ static int cloud_upload_zip_file(const cloud_config_t *cfg, const char *remote_d
          return;
      }
 
+     /* GET /api/launcher[?install=1] -> home screen shortcut status; with
+      * install=1, (re)register the shortcut now and report the result. */
+     if (strcmp(method, "GET") == 0 && strncmp(url, "/api/launcher", 13) == 0 &&
+         (url[13] == 0 || url[13] == '?')) {
+         int result = 0, ran = strstr(url, "install=1") != NULL;
+         if (ran) result = garlic_launcher_install(1);
+         char status[256], status_esc[512], json[768];
+         garlic_launcher_status(status, sizeof(status));
+         json_escape(status, status_esc, sizeof(status_esc));
+         if (ran)
+             snprintf(json, sizeof(json), "{\"ok\":%s,\"result\":%d,\"status\":\"%s\"}",
+                      result < 0 ? "false" : "true", result, status_esc);
+         else
+             snprintf(json, sizeof(json), "{\"ok\":true,\"status\":\"%s\"}", status_esc);
+         http_json(sock, json);
+         return;
+     }
+
      /* ── Server-side editor APIs ─────────────────────────────────── */
 
      /* GET /api/editor/open?name=<path> — load file into server memory */
